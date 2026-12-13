@@ -4,6 +4,7 @@ import json
 import httpx
 import psycopg
 
+from agent_api import router as agent_router
 from uuid import UUID, uuid4
 from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel, Field
@@ -26,6 +27,7 @@ app = FastAPI(
 )
 
 app.include_router(tickets_router)
+app.include_router(agent_router)
 
 OLLAMA_URL = "http://127.0.0.1:11434/api/chat"
 MODEL = os.getenv("AI_MODEL", "qwen3:8b")
