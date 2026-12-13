@@ -11,7 +11,8 @@ import {
 type Source = {
   id: string
   title: string
-  score: number
+  score: number | null
+  match_type?: string
 }
 
 type Message = {
@@ -314,7 +315,10 @@ function openTickets(fromChat = false) {
             <small>Internal knowledge base</small>
 
             <small>
-              Cosine similarity: {source.score.toFixed(4)}
+              Cosine similarity:
+		  {source.score == null
+		    ? 'Mandatory policy match'
+		    : `Cosine similarity: ${source.score.toFixed(4)}`}
             </small>
           </div>
         </div>
