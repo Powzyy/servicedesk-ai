@@ -92,6 +92,10 @@ function App() {
       const data = await response.json()
            if (typeof data.conversation_id === 'string') {
         setConversationId(data.conversation_id)
+
+      if (data.action?.type === 'draft_ticket') {
+        openTickets(true, data.conversation_id)
+      }
       }
 
       if (typeof data.answer !== 'string') {
@@ -119,7 +123,10 @@ function App() {
     }
   }
 
-function openTickets(fromChat = false) {
+function openTickets(
+    fromChat = false,
+    activeConversationId = conversationId
+  ) {
   const report = fromChat
     ? messages
         .filter(message => message.role === 'user')
@@ -131,7 +138,7 @@ function openTickets(fromChat = false) {
   setTicketReport(report)
 
   setTicketConversationId(
-    fromChat ? conversationId : null
+    fromChat ? activeConversationId : null
   )
 
   setView('tickets')
